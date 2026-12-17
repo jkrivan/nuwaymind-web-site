@@ -2,122 +2,140 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://nuwaymind.com/</loc>
-    <lastmod>2026-06-18</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.00</priority>
   </url>
   <url>
-    <loc>https://nuwaymind.com/controlled-business-process.html</loc>
-    <lastmod>2026-06-18</lastmod>
+    <loc>https://nuwaymind.com/consulting.html</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.70</priority>
+    <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://nuwaymind.com/industries/construction-projects.html</loc>
-    <lastmod>2026-06-18</lastmod>
+    <loc>https://nuwaymind.com/selyvo-market.html</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
+    <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://nuwaymind.com/industries/ecommerce-retail.html</loc>
-    <lastmod>2026-06-18</lastmod>
+    <loc>https://nuwaymind.com/selyvo-core.html</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
+    <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://nuwaymind.com/industries/financial-services-insurance.html</loc>
-    <lastmod>2026-06-18</lastmod>
+    <loc>https://nuwaymind.com/pricing.html</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
+    <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://nuwaymind.com/industries/fmcg.html</loc>
-    <lastmod>2026-06-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
-  </url>
-  <url>
-    <loc>https://nuwaymind.com/industries/healthcare-clinical-groups.html</loc>
-    <lastmod>2026-06-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
-  </url>
-  <url>
-    <loc>https://nuwaymind.com/industries/law-firms.html</loc>
-    <lastmod>2026-06-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
-  </url>
-  <url>
-    <loc>https://nuwaymind.com/industries/manufacturing-industrial.html</loc>
-    <lastmod>2026-06-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
-  </url>
-  <url>
-    <loc>https://nuwaymind.com/industries/pharmaceutical-medtech.html</loc>
-    <lastmod>2026-06-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
-  </url>
-  <url>
-    <loc>https://nuwaymind.com/methods/design-controls.html</loc>
-    <lastmod>2026-06-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
-  </url>
-  <url>
-    <loc>https://nuwaymind.com/methods/design-solution.html</loc>
-    <lastmod>2026-06-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
-  </url>
-  <url>
-    <loc>https://nuwaymind.com/methods/diagnose-business-impact.html</loc>
-    <lastmod>2026-06-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
-  </url>
-  <url>
-    <loc>https://nuwaymind.com/methods/execute-adoption.html</loc>
-    <lastmod>2026-06-18</lastmod>
+    <loc>https://nuwaymind.com/zapro.html</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
     <loc>https://nuwaymind.com/procurement-assessment.html</loc>
-    <lastmod>2026-06-18</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.90</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://nuwaymind.com/reference-workflow.html</loc>
-    <lastmod>2026-06-18</lastmod>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.70</priority>
+  </url>
+  <url>
+    <loc>https://nuwaymind.com/controlled-business-process.html</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
   <url>
     <loc>https://nuwaymind.com/services/digital-procurement-enablement.html</loc>
-    <lastmod>2026-06-18</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://nuwaymind.com/services/managed-procurement-execution.html</loc>
-    <lastmod>2026-06-18</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://nuwaymind.com/services/procurement-operating-model.html</loc>
-    <lastmod>2026-06-18</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://nuwaymind.com/zapro.html</loc>
-    <lastmod>2026-06-18</lastmod>
+    <loc>https://nuwaymind.com/industries/construction-projects.html</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.90</priority>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://nuwaymind.com/industries/ecommerce-retail.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://nuwaymind.com/industries/financial-services-insurance.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://nuwaymind.com/industries/fmcg.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://nuwaymind.com/industries/healthcare-clinical-groups.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://nuwaymind.com/industries/law-firms.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://nuwaymind.com/industries/manufacturing-industrial.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://nuwaymind.com/industries/pharmaceutical-medtech.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://nuwaymind.com/methods/diagnose-business-impact.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://nuwaymind.com/methods/design-solution.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://nuwaymind.com/methods/execute-adoption.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
   </url>
 </urlset>
