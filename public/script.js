@@ -397,18 +397,37 @@ document.querySelectorAll('[data-calculator]').forEach(initCalculator);
 
 
 /* ------------------------------------------------------------------------
-   Proposal request form (Netlify Forms). Business needs, the offering of
-   interest and — when need 6 is chosen — the calculator estimate saved on
-   the pricing page are submitted together.
+   The main challenge box on the contact form can be filled from the problem
+   table and from the route question. Text the visitor typed is never replaced.
+   ------------------------------------------------------------------------ */
+const goalParts = {};
+let goalFilled = '';
+
+function fillGoal(part, text) {
+  const goal = document.getElementById('proposal-goal');
+  if (!goal) return;
+  if (goal.value.trim() && goal.value !== goalFilled) return;
+  goalParts[part] = text;
+  goalFilled = ['problems', 'priority'].map((key) => goalParts[key]).filter(Boolean).join('\n');
+  goal.value = goalFilled;
+}
+
+
+/* ------------------------------------------------------------------------
+   Proposal request form (Netlify Forms). The main challenge, the needs
+   ticked, the offering of interest and, when the visitor includes it, the
+   calculator estimate saved on the pricing page are submitted together.
    ------------------------------------------------------------------------ */
 (function () {
   const proposalForm = document.getElementById('proposalRequestForm');
   if (!proposalForm) return;
 
   const businessNeedInputs = Array.from(proposalForm.querySelectorAll('input[name="business_needs"]'));
-  const calculatorNeedInput = proposalForm.querySelector('input[data-calculator-linked="true"]');
   const offeringSelect = proposalForm.querySelector('select[name="offering_interest"]');
-  const preview = proposalForm.querySelector('[data-proposal-calculator-preview]');
+  const attachBox = proposalForm.querySelector('[data-estimate-attach]');
+  const includeInput = proposalForm.querySelector('[data-include-estimate]');
+  const estimateSummary = proposalForm.querySelector('[data-estimate-summary]');
+  const more = proposalForm.querySelector('[data-form-more]');
   const offeringValues = {
     'selyvo-market': 'selyvo market',
     'selyvo-core': 'selyvo core',
@@ -432,12 +451,7 @@ document.querySelectorAll('[data-calculator]').forEach(initCalculator);
   }
 
   function selectedBusinessNeeds() {
-    return businessNeedInputs
-      .filter((input) => input.checked)
-      .map((input) => {
-        const number = input.getAttribute('data-need-number');
-        return `${number ? `${number}. ` : ''}${input.value}`;
-      });
+    return businessNeedInputs.filter((input) => input.checked).map((input) => input.value);
   }
 
   function setBusinessNeed(needNumber) {
@@ -481,10 +495,18 @@ document.querySelectorAll('[data-calculator]').forEach(initCalculator);
     ].filter(Boolean).join(' | ');
   }
 
+  function estimateLabel(data) {
+    return `${data.productName}, ${data.totalUsers} users: ${data.primaryTotal} (${data.billingBasis} billing)`;
+  }
+
   function sync() {
     const needs = selectedBusinessNeeds();
+    // Needs ticked by a link, a button or the problem table stay in view.
+    if (needs.length && more && !more.open) more.open = true;
     const estimate = storedEstimate();
-    const includeEstimate = Boolean(calculatorNeedInput?.checked && estimate);
+    if (attachBox) attachBox.hidden = !estimate;
+    if (estimate && estimateSummary) estimateSummary.textContent = estimateLabel(estimate);
+    const includeEstimate = Boolean(estimate && includeInput && includeInput.checked);
     const context = includeEstimate ? buildCalculatorContext(estimate) : '';
 
     setHiddenValue('nf_business_needs_summary', needs.length ? needs.join(' | ') : 'Not selected');
@@ -510,31 +532,23 @@ document.querySelectorAll('[data-calculator]').forEach(initCalculator);
     setHiddenValue('nf_calc_primary_total', includeEstimate ? estimate.primaryTotal : '');
     setHiddenValue('nf_calc_reference_total', includeEstimate ? estimate.referenceTotal : '');
     setHiddenValue('nf_calc_note', includeEstimate ? estimate.note : '');
-    setHiddenValue('nf_question_6_calculator_context', includeEstimate ? context : (calculatorNeedInput?.checked ? 'Need 6 selected, no calculator estimate attached' : 'Need 6 not selected'));
+    setHiddenValue('nf_question_6_calculator_context', includeEstimate ? context : (estimate ? 'Estimate not included' : 'No estimate made'));
     setHiddenValue('nf_calc_summary', [
       `Business needs: ${needs.length ? needs.join(', ') : 'Not selected'}`,
       offeringSelect && offeringSelect.value ? `Interested in: ${offeringSelect.value}` : '',
-      includeEstimate ? `Calculator estimate: ${context}` : 'Calculator estimate: not attached'
+      includeEstimate ? `Calculator estimate: ${context}` : 'Calculator estimate: not included'
     ].filter(Boolean).join(' | '));
-
-    if (preview) {
-      if (includeEstimate) {
-        preview.textContent = `Your ${estimate.productName} estimate is attached: ${estimate.primaryTotal} for ${estimate.totalUsers} users (${estimate.billingBasis} billing).`;
-      } else if (calculatorNeedInput?.checked) {
-        preview.innerHTML = 'No estimate attached yet. <a class="text-link" href="pricing.html#calculators">Open the calculators</a> and use “Request a proposal from this estimate” to attach one.';
-      } else {
-        preview.textContent = 'Choose need 6 to attach the estimate from the selyvo core or ZAPRO calculator.';
-      }
-    }
   }
 
   const params = new URLSearchParams(window.location.search);
   if (params.get('need')) setBusinessNeed(params.get('need'));
   if (params.get('offering')) setOffering(params.get('offering'));
 
+  // Arriving from "Request a proposal from this estimate": the estimate is included unless the visitor unticks it.
   const estimate = storedEstimate();
-  if (estimate && params.get('need') === '6' && offeringSelect && !offeringSelect.value) {
-    setOffering(estimate.product);
+  if (estimate && params.get('need') === '6') {
+    if (includeInput) includeInput.checked = true;
+    if (offeringSelect && !offeringSelect.value) setOffering(estimate.product);
   }
 
   document.querySelectorAll('[data-proposal-need]').forEach((trigger) => {
@@ -547,20 +561,8 @@ document.querySelectorAll('[data-calculator]').forEach(initCalculator);
 
   businessNeedInputs.forEach((input) => input.addEventListener('change', sync));
   if (offeringSelect) offeringSelect.addEventListener('change', sync);
-
-  proposalForm.addEventListener('submit', (event) => {
-    sync();
-    if (!selectedBusinessNeeds().length) {
-      event.preventDefault();
-      const firstNeed = businessNeedInputs[0];
-      if (firstNeed) {
-        firstNeed.focus();
-        firstNeed.setCustomValidity('Please select at least one business need.');
-        firstNeed.reportValidity();
-        window.setTimeout(() => firstNeed.setCustomValidity(''), 0);
-      }
-    }
-  });
+  if (includeInput) includeInput.addEventListener('change', sync);
+  proposalForm.addEventListener('submit', sync);
 
   sync();
 })();
@@ -718,7 +720,6 @@ document.querySelectorAll('[data-pains]').forEach((root) => {
   const more = root.querySelector('[data-pains-more]');
   const first = Number.parseInt(root.dataset.painsFirst || '0', 10) || groups.length;
   const hint = status ? status.textContent : '';
-  let filled = '';
   let area = 'all';
   let all = false;
 
@@ -764,6 +765,7 @@ document.querySelectorAll('[data-pains]').forEach((root) => {
     if (!n) {
       status.textContent = hint;
       tally.textContent = '';
+      countRoutes({}, 0);
       return;
     }
     const counts = {};
@@ -774,6 +776,19 @@ document.querySelectorAll('[data-pains]').forEach((root) => {
       : `You recognise ${n} problems, and each one has an answer.`;
     tally.innerHTML = keys.map((key) => `<li>${names[key]}${n > 1 ? `<b>${counts[key]} of ${n}</b>` : ''}</li>`).join('');
     cta.textContent = n === 1 ? 'Talk to us about this' : 'Talk to us about these';
+    countRoutes(counts, n);
+  }
+
+  /* The route cards under the table show how many of the ticked problems each route solves. */
+  function countRoutes(counts, n) {
+    document.querySelectorAll('[data-route]').forEach((card) => {
+      const line = card.querySelector('[data-route-count]');
+      if (!line) return;
+      const k = n ? counts[card.dataset.route] || 0 : 0;
+      line.hidden = !n;
+      line.textContent = !n ? '' : k ? `Solves ${k} of the ${n} problem${n === 1 ? '' : 's'} you ticked` : 'None of the problems you ticked';
+      card.classList.toggle('is-counted', Boolean(n && k));
+    });
   }
 
   boxes.forEach((box) => box.addEventListener('change', update));
@@ -788,11 +803,7 @@ document.querySelectorAll('[data-pains]').forEach((root) => {
 
   cta.addEventListener('click', () => {
     const on = ticked();
-    const goal = document.getElementById('proposal-goal');
-    if (goal && (!goal.value.trim() || goal.value === filled)) {
-      filled = `Problems we recognise:\n${on.map((box) => `- ${problem(box)}`).join('\n')}`;
-      goal.value = filled;
-    }
+    fillGoal('problems', `Problems we recognise:\n${on.map((box) => `- ${problem(box)}`).join('\n')}`);
     new Set(on.map((box) => box.dataset.need)).forEach((need) => {
       const input = document.querySelector(`input[name="business_needs"][data-need-number="${need}"]`);
       if (input && !input.checked) {
@@ -803,5 +814,57 @@ document.querySelectorAll('[data-pains]').forEach((root) => {
   });
 
   show();
+  update();
+});
+
+
+/* ------------------------------------------------------------------------
+   Which route fits: one question picks where to start. Consulting is chosen
+   at first and its card is marked; once the visitor picks, the matching
+   cards are marked, the others step back, and "Discuss your priorities"
+   carries the visitor's answer into the contact form.
+   ------------------------------------------------------------------------ */
+document.querySelectorAll('[data-routes-guide]').forEach((guide) => {
+  const options = Array.from(guide.querySelectorAll('input[name="route-priority"]'));
+  const answers = Array.from(guide.querySelectorAll('[data-answer]'));
+  const cards = Array.from(guide.querySelectorAll('[data-route]'));
+  const cta = guide.querySelector('[data-routes-cta]');
+  const offering = { c: 'NuWayMind Consulting', m: 'selyvo market' };
+  let chosenByVisitor = false;
+
+  function chosen() {
+    return options.find((option) => option.checked) || null;
+  }
+
+  function update() {
+    const pick = chosen();
+    answers.forEach((answer) => { answer.hidden = !pick || answer.dataset.answer !== pick.value; });
+    cards.forEach((card) => {
+      const match = Boolean(pick && pick.dataset.routes.includes(card.dataset.route));
+      card.classList.toggle('is-match', match);
+      card.classList.toggle('is-other', chosenByVisitor && Boolean(pick) && !match);
+    });
+    guide.classList.toggle('has-pick', Boolean(pick));
+  }
+
+  options.forEach((option) => option.addEventListener('change', () => {
+    chosenByVisitor = true;
+    update();
+  }));
+
+  if (cta) {
+    cta.addEventListener('click', () => {
+      const pick = chosen();
+      if (!pick || !chosenByVisitor) return;
+      fillGoal('priority', `What matters most first: ${pick.closest('label').textContent.trim()}.`);
+      const select = document.getElementById('proposal-offering');
+      const want = offering[pick.dataset.routes];
+      if (select && want && !select.value) {
+        select.value = want;
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    });
+  }
+
   update();
 });

@@ -3691,9 +3691,9 @@ a.process-step:hover {
 .pains-table thead a { color: inherit; text-decoration: none; }
 .pains-table thead a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 
-/* selyvo core runs through every area: its column is drawn in the logo blue */
-.pains-table thead .pains-s { border-radius: 12px 12px 0 0; background: var(--action); }
-.pains-table tbody .pains-s { background: rgba(56, 206, 231, 0.13); }
+/* the selected offer's column (Consulting) is drawn in the logo blue */
+.pains-table thead .is-selected { border-radius: 12px 12px 0 0; background: var(--action); }
+.pains-table tbody .is-selected { background: rgba(56, 206, 231, 0.13); }
 
 .pains-group > * {
   padding: 30px 12px 10px;
@@ -3794,9 +3794,9 @@ a.process-step:hover {
 .pains-name { display: none; }
 
 .pains-table tbody tr:not(.pains-group):hover > * { background: var(--mist); }
-.pains-table tbody tr:not(.pains-group):hover > .pains-s { background: rgba(56, 206, 231, 0.2); }
+.pains-table tbody tr:not(.pains-group):hover > .is-selected { background: rgba(56, 206, 231, 0.2); }
 .pains-table tbody tr.is-ticked:not(.pains-group) > * { background: var(--sky); }
-.pains-table tbody tr.is-ticked:not(.pains-group) > .pains-s { background: rgba(56, 206, 231, 0.34); }
+.pains-table tbody tr.is-ticked:not(.pains-group) > .is-selected { background: rgba(56, 206, 231, 0.34); }
 
 .nobr { white-space: nowrap; }
 .pains-check span,
@@ -3932,7 +3932,7 @@ a.process-step:hover {
     font-weight: 700;
   }
 
-  .pains-table tbody tr:not(.pains-group) > .pains-s.is-yes { background: rgba(56, 206, 231, 0.24); }
+  .pains-table tbody tr:not(.pains-group) > .is-selected.is-yes { background: rgba(56, 206, 231, 0.24); }
   .pains-table tbody tr.is-ticked:not(.pains-group) > .pains-p.is-yes { background: #fff; }
   .pains-tick { width: 20px; height: 20px; }
   .pains-tick::after { -webkit-mask-size: 12px; mask-size: 12px; }
@@ -3960,6 +3960,333 @@ a.process-step:hover {
 .product-mark img { max-width: 100%; object-fit: contain; object-position: left center; }
 
 .offer-name img { min-width: 0; }
+
+/* ======================================================================
+   Version 11 (assessment of 18 Dec 2026): route guidance under the problem
+   table, the note under the offer cards, worked price examples, the scoring
+   rubric of the Procurement Assessment and the shorter enquiry form.
+   ====================================================================== */
+
+/* the line under the four offer cards */
+.offer-note {
+  margin: 18px 0 0;
+  color: var(--slate);
+  font-size: 0.95rem;
+}
+
+/* ---------- which route fits ---------- */
+.routes {
+  margin-top: clamp(56px, 7vw, 88px);
+  padding-top: clamp(40px, 5vw, 56px);
+  border-top: 1px solid var(--line);
+}
+
+.routes-head { max-width: 760px; margin-bottom: 24px; }
+.routes-title { margin: 0 0 8px; color: var(--ink); font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.15; }
+.routes-head p { margin: 0; color: var(--slate); font-size: 1.05rem; }
+
+.route-ask { min-width: 0; margin: 0 0 16px; padding: 0; border: 0; }
+.route-ask legend { margin-bottom: 10px; padding: 0; color: var(--ink); font-weight: 800; }
+.route-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.route-options label { position: relative; display: inline-flex; }
+
+.route-options input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.route-options span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.3;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.route-options label:hover span { border-color: var(--slate); }
+.route-options input:checked + span { border-color: var(--ink); background: var(--ink); color: #fff; }
+.route-options input:focus-visible + span { outline: 3px solid var(--teal); outline-offset: 2px; }
+
+.route-answer {
+  max-width: 860px;
+  margin: 4px 0 20px;
+  padding: 14px 18px;
+  border-left: 4px solid var(--action);
+  border-radius: 0 12px 12px 0;
+  background: var(--sky);
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.route-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.route {
+  --route-accent: var(--teal-2);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px 22px 20px;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--route-accent);
+  border-radius: 16px;
+  background: #fff;
+  transition: opacity 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+}
+
+.route--consulting { --route-accent: var(--teal-l2); }
+.route--market { --route-accent: var(--orange); }
+.route--core { --route-accent: var(--teal-2); }
+.route--zapro { --route-accent: var(--violet-l); }
+
+.route-need { margin: 0; color: var(--ink); font-size: 1.05rem; font-weight: 700; line-height: 1.35; text-wrap: pretty; }
+
+.route-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.route-name::before {
+  content: '';
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  background: var(--route-accent);
+  -webkit-mask: url('images/nuwaymind-arrow.svg') center / contain no-repeat;
+  mask: url('images/nuwaymind-arrow.svg') center / contain no-repeat;
+  transform: rotate(45deg);
+}
+
+.route-does { margin: 0; color: var(--slate); font-size: 0.95rem; line-height: 1.5; }
+
+.route-next {
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  color: var(--slate);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.route-next span { display: block; margin-bottom: 2px; color: var(--ink); font-size: 0.84rem; font-weight: 800; }
+
+.route-count {
+  margin: 0;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: var(--mist);
+  color: var(--slate);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.route.is-counted .route-count { background: var(--sky); color: var(--ink); }
+.route .text-link { align-self: flex-start; margin-top: auto; }
+
+/* the parts of the four cards line up row by row where subgrid is supported */
+@supports (grid-template-rows: subgrid) {
+  .route-list { row-gap: 16px; }
+  .route { display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: 12px; }
+}
+
+.route.is-match {
+  border-color: var(--route-accent);
+  box-shadow: inset 0 0 0 1px var(--route-accent), 0 30px 60px -36px rgba(7, 28, 60, 0.55);
+  transform: translateY(-4px);
+}
+
+.route.is-other { opacity: 0.55; }
+.route.is-other:hover,
+.route.is-other:focus-within { opacity: 1; }
+
+.routes-note { max-width: 860px; margin: 24px 0 0; color: var(--slate); }
+.routes-note strong { color: var(--ink); }
+.routes .actions { margin-top: 24px; }
+
+/* ---------- the example report: the reference range is explained ---------- */
+.report-note {
+  margin: 16px 0 0;
+  color: var(--slate);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+/* ---------- what a year of selyvo core costs ---------- */
+.examples { margin-top: clamp(40px, 5vw, 56px); }
+.examples-title { margin: 0 0 8px; color: var(--head, var(--ink)); font-size: 1.25rem; }
+.examples > p { max-width: 760px; color: var(--muted, var(--slate)); }
+.examples .table-wrap { max-width: 900px; margin-top: 16px; }
+.examples tbody tr:last-child th { border-bottom: 0; }
+.examples table { min-width: 560px; }
+.examples th[scope='row'] { width: auto; }
+.examples td { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.examples thead th:not(:first-child) { text-align: right; }
+.examples .table-wrap td:first-child { color: var(--slate); font-weight: 400; }
+.examples td strong { color: var(--ink); }
+.examples-note { margin: 14px 0 0; color: var(--muted, var(--slate)); font-size: 0.92rem; }
+
+/* ---------- Procurement Assessment: the scoring rubric ---------- */
+.rubric { margin-top: clamp(40px, 5vw, 56px); scroll-margin-top: calc(var(--header-h) + 84px); }
+.routes { scroll-margin-top: calc(var(--header-h) + 24px); }
+.rubric h3 { margin: 0 0 16px; color: var(--head); font-size: 1.25rem; }
+
+.rubric-scale {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rubric-scale li {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 16px;
+  border: 1px solid var(--panel-line, var(--line));
+  border-radius: 12px;
+  background: var(--panel, #fff);
+}
+
+.rubric-scale strong { color: var(--head); font-size: 1rem; }
+.rubric-scale span { color: var(--muted); font-size: 0.9rem; line-height: 1.45; }
+.rubric > p { max-width: 860px; margin: 16px 0 0; color: var(--muted); }
+
+/* ---------- the enquiry form ---------- */
+.next-title { margin: 28px 0 12px; color: var(--ink); font-size: 1.05rem; }
+
+.next-steps {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+  counter-reset: next;
+}
+
+.next-steps li {
+  position: relative;
+  padding-left: 40px;
+  color: var(--slate);
+  line-height: 1.45;
+  counter-increment: next;
+}
+
+.next-steps li::before {
+  content: counter(next);
+  position: absolute;
+  top: -2px;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.form-optional {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--mist);
+  color: var(--slate);
+  font-size: 0.74rem;
+  font-weight: 700;
+  vertical-align: 2px;
+}
+
+.need span { color: var(--ink); }
+
+.form .consent input { flex: 0 0 auto; width: 18px; height: 18px; margin-top: 3px; }
+
+.estimate-attach {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--sky);
+}
+
+.estimate-attach .consent { margin: 0; color: var(--ink) !important; }
+.estimate-attach strong { color: var(--ink); }
+
+.form-more { margin: 0 0 16px; border: 1px solid var(--line); border-radius: 12px; }
+
+.form-more > summary {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  min-height: 48px;
+  padding: 12px 48px 12px 16px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.form-more-title { color: var(--ink); font-weight: 700; }
+.form-more-hint { color: var(--slate); font-size: 0.88rem; line-height: 1.4; }
+.form-more-body .needs { margin: 0 0 16px; }
+
+.form-more > summary::-webkit-details-marker { display: none; }
+
+.form-more > summary::after {
+  content: '+';
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  color: var(--slate);
+  font-size: 1.3rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.form-more[open] > summary::after { content: '\2212'; }
+.form-more > summary:focus-visible { outline: 3px solid rgba(56, 206, 231, 0.6); outline-offset: 2px; border-radius: 12px; }
+.form-more-body { padding: 2px 16px 0; }
+
+@media (max-width: 1100px) {
+  .route-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rubric-scale { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .route-list { grid-template-columns: minmax(0, 1fr); }
+  .route-options { display: grid; }
+  .route-options label { display: flex; }
+  .route-options span { width: 100%; border-radius: 12px; }
+  .rubric-scale { grid-template-columns: minmax(0, 1fr); }
+  .form-more-body .form-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route,
+  .route.is-match { transition: none; transform: none; }
+}
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1100px) {
